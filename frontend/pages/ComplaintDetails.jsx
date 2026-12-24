@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import StatusBadge from "../components/StatusBadge";
-import { getComplaint, updateComplaint } from "../../services/complaint.service";
+import { getComplaint, updateComplaint } from "../services/complaint.service";
 
 function ComplaintDetails() {
   const { id } = useParams();

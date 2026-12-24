@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import ComplaintList from "../components/ComplaintList";
-import { deleteComplaint, getComplaints } from "../../services/complaint.service";
+import { deleteComplaint, getComplaints } from "../services/complaint.service";
 
 function Complaints() {
   const [complaints, setComplaints] = useState([]);

@@ -24,6 +24,11 @@ npm run dev
 Vite proxies `/api` to `http://localhost:5001` locally. For deployment, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL`.
 
 
+## Live Deployment
+
+- **Frontend:** [Campus Event Registration](https://fsd3-mt2-1-vadn.onrender.com)
+- **Backend API health:** [Check API](https://fsd3-mt2-qp40.onrender.com/api/health)
+
 ## API endpoints
 
 | Method | Endpoint | Purpose |

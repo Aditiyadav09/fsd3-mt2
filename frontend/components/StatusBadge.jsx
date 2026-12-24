@@ -1,6 +1,12 @@
 function StatusBadge({ status }) {
+  const className = status === "Resolved"
+    ? "status resolved"
+    : status === "In Progress"
+      ? "status progress"
+      : "status pending";
+
   return (
-    <span style={{ padding: "5px", background: "lightblue" }}>{status}</span>
+    <span className={className}>{status}</span>
   );
 }
 

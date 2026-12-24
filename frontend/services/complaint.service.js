@@ -1,36 +1,49 @@
-const API = "http://localhost:5000/api/complaints";
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API = `${API_BASE}/api/complaints`;
+
+const request = async (url, options) => {
+  const res = await fetch(url, options);
+  let data;
+
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+
+  if (!res.ok) {
+    throw new Error(data?.message || "Request failed");
+  }
+
+  return data;
+};
 
 export const getComplaints = async () => {
-  const res = await fetch(API);
-  return res.json();
+  return request(API);
 };
 
 export const addComplaint = async (data) => {
-  const res = await fetch(API, {
+  return request(API, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  return res.json();
 };
 
 export const getComplaint = async (id) => {
-  const res = await fetch(`${API}/${id}`);
-  return res.json();
+  return request(`${API}/${id}`);
 };
 
 export const updateComplaint = async (id, data) => {
-  const res = await fetch(`${API}/${id}`, {
+  return request(`${API}/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  return res.json();
 };
 
 export const deleteComplaint = async (id) => {
-  const res = await fetch(`${API}/${id}`, {
+  return request(`${API}/${id}`, {
     method: "DELETE",
   });
-  return res.json();
 };

@@ -12,18 +12,27 @@ app.use(express.json());
 
 app.use("/api/complaints", require("./routes/complaint.routes"));
 app.use("/api/dashboard", require("./routes/dashboard.routes"));
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
+});
 
 const startServer = async () => {
   try {
     await connectDB();
 
-    app.listen(5000, () => {
-      console.log("Server running on port 5000");
+    const configuredPort = process.env.PORT;
+    const port = !configuredPort || configuredPort === "5000" ? 5001 : configuredPort;
+    app.listen(port, () => {
+      console.log(`Server running on port ${port}`);
     });
   } catch (error) {
-    console.log("Server startup failed:", error.message);
+    console.error("Server startup failed:", error.message);
     process.exit(1);
   }
 };
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;

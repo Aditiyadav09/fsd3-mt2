@@ -3,8 +3,14 @@ const mongoose = require("mongoose");
 const complaintSchema = new mongoose.Schema(
   {
     studentName: { type: String, required: true },
-    rollNumber: { type: String, required: true },
-    email: { type: String, required: true },
+    rollNumber: { type: String, required: true, trim: true },
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email"],
+    },
     category: {
       type: String,
       enum: [

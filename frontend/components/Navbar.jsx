@@ -1,11 +1,11 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
-    <nav>
-      <h2>Campus Complaint System</h2>
-      <Link to="/">Dashboard</Link> |<Link to="/submit">Submit Complaint</Link>{" "}
-      |<Link to="/complaints">All Complaints</Link>
+    <nav className="navbar" aria-label="Main navigation">
+      <NavLink to="/" end>Dashboard</NavLink>
+      <NavLink to="/submit">Submit Complaint</NavLink>
+      <NavLink to="/complaints">All Complaints</NavLink>
     </nav>
   );
 }
